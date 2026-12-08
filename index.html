@@ -23,7 +23,7 @@ from pathlib import Path
 # do not rename
 async def custom_site():
     import embed
-    platform.document.body.style.background = "#7f7f7f"
+    platform.document.body.style.background = "#d9ecff"
 
     platform.window.transfer.hidden = true
     platform.window.canvas.style.visibility = "visible"
@@ -70,8 +70,9 @@ async def custom_site():
         __import__(__name__).__file__ = main
 
         # now make a prompt
-        msg  = "Ready to start ! Please click/touch page"
+        msg  = "Klik atau Sentuh Layar untuk Memulai OHM QUEST"
         platform.window.infobox.innerText = msg
+        platform.window.show_infobox()
         print("\n"*4, f"    * Waiting for media user engagement. {msg} *" , "\n"*4)
 
         while not platform.window.MM.UME:
@@ -81,7 +82,7 @@ async def custom_site():
     await TopLevel_async_handler.start_toplevel(platform.shell, console=window.python.config.debug)
 
     # now that apk is mounted we have access to font cache
-    # but we need to fill __file__/__name__ that are not yet set
+    # but we need to fill __file__/__name__ that is not yet set
     __import__(__name__).__file__ = main
 
 
@@ -178,11 +179,10 @@ function show_infobox() {
 
 </script>
 
-    <title>game_hukum_ohm.-.copy</title>
+    <title>OHM QUEST: The Great Electricity Project</title>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="viewport" content="height=device-height, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes"/>
 
@@ -190,13 +190,25 @@ function show_infobox() {
     <link rel="icon" type="image/png" href="favicon.png" sizes="16x16">
 
     <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #d9ecff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         #status {
             display: inline-block;
             vertical-align: top;
             margin-top: 20px;
-            margin-left: 30px;
             font-weight: bold;
-            color: rgb(120, 120, 120);
+            color: #1e293b;
         }
 
         #progress {
@@ -205,52 +217,52 @@ function show_infobox() {
         }
 
         #infobox {
-            position: fixed; /* center relative to viewport */
-            background: green;
-            color: blue;
+            position: fixed;
+            background: #ffffff;
+            color: #1e293b;
+            border: 3px solid #c4b5fd;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(30, 41, 59, 0.15);
             font-weight: bold;
-            padding: 12px 24px;
- /*           display: none; */
+            font-size: 16px;
+            padding: 16px 28px;
             z-index: 999999;
         }
+
         div.emscripten { text-align: center; }
         div.emscripten_border { border: 1px solid black; }
         div.thick_border { border: 4px solid black; }
 
-        /* the canvas *must not* have any border or padding, or mouse coords will be wrong */
-        /* average size of droid screen 470dp x 320dp  */
+        /* Menjaga rasio widescreen 16:9 (1280x720) agar tulisan tajam & tidak gepeng */
         canvas.emscripten {
             border: 0px none;
             background-color: transparent;
-            width: 100%;
-            height: 100%;
+            width: 100vw !important;
+            height: 100vh !important;
+            max-width: 177.78vh !important;
+            max-height: 56.25vw !important;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
             z-index: 5;
-
             padding: 0;
-            margin: 0 auto;
-
-            position: absolute;
+            margin: auto;
+            position: fixed;
             top: 0;
             bottom: 0;
             left: 0;
             right: 0;
+            box-shadow: 0 12px 40px rgba(30, 41, 59, 0.18);
+            border-radius: 12px;
         }
 
-        body {
-            font-family: arial;
-            margin: 0;
-            padding: none;
-            background-color:powderblue;
-        }
-
-        .topright{
-           position:absolute;
-           top:0px;
-           right:0px;
+        .topright {
+           position: absolute;
+           top: 0px;
+           right: 0px;
         }
 
         .bottomright {
-            position:absolute;
+            position: absolute;
             top: 40%;
             right: 0px;
         }
@@ -261,13 +273,13 @@ function show_infobox() {
             justify-content: center;
         }
 
-        .trinfo{
+        .trinfo {
            position: relative;
            right: 0px;
            border: 1px solid black;
         }
 
-        .framed{
+        .framed {
            position: relative;
            top: 150px;
            right: 10px;
@@ -291,7 +303,6 @@ function show_infobox() {
 <body>
 
     <div id="transfer" align=center>
-<!--        <div class="spinner" id='spinner'></div> -->
         <div class="emscripten" id="status">Downloading...</div>
         <div class="emscripten">
             <progress value="0" max="100" id="progress"></progress>
@@ -316,7 +327,7 @@ height="720px"
 
     <div id=html></div>
 
-    <div id=crt  class=bottomright >
+    <div id=crt class=bottomright >
 
         <div id="system" hidden>
             <div class="button-container">
